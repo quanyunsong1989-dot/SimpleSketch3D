@@ -331,12 +331,17 @@ const SKP_MISSING = tr('스케치업 파일(.skp)은 아직 못 열고 저장도
 function skpErr(e) {
   const s = String(e || '');
   if (s === 'NO_SDK') return SKP_MISSING;
+  if (s === 'NO_WRITE') return SKP_NO_WRITE;
   if (s === 'BAD_FILE') return tr('파일이 깨졌거나 스케치업 파일이 아니야');
   if (s.startsWith('CRASH:')) return tr`스케치업 모듈이 멈췄어 (코드 ${s.slice(6)})`;
   if (s.startsWith('FAIL:')) return tr`스케치업 SDK 오류: ${s.slice(5)}`;
+  if (s.startsWith('OSS:')) return tr`스케치업 파일을 읽다가 멈췄어: ${s.slice(4)}`;
   return s || tr('알 수 없는 오류');
 }
 export async function skpAvailable() { return !!(N() && N().skpAvailable && (await N().skpAvailable())); }
+// .skp로 저장: 내 PC용(Trimble SDK)만 됨. 공개판은 openskp로 열기만
+export async function skpCanWrite() { return !!(N() && N().skpCanWrite && (await N().skpCanWrite())); }
+const SKP_NO_WRITE = tr('스케치업 파일(.skp)로 저장하기는 아직 안 돼 (열기·가져오기는 돼). 스케치업으로 넘길 때는 파일 → 내보내기 → Collada DAE를 써 줘');
 const LAYER_COLORS = ['#e07a5f', '#3d8bd9', '#81b29a', '#f2cc8f', '#9b5de5', '#f15bb5', '#00bbf9', '#8d99ae'];
 
 // .skp → 새 모델 { model, camera, note }
@@ -398,7 +403,7 @@ export async function readSkp(app, p) {
   return { model: m, camera: s.camera, note };
 }
 
-async function importSkp(app, p) {
+export async function importSkp(app, p) {
   const r = await readSkp(app, p);
   if (!r) return;
   const iid = insertModel(app, r.model, nameOf(p).replace(/\.skp$/i, ''), tr('스케치업 모델 넣기'));
@@ -464,7 +469,7 @@ export function skpScene(app) {
 }
 
 export async function exportSkp(app) {
-  if (!(await skpAvailable())) { app.ui.alert(tr('스케치업 파일'), SKP_MISSING); return; }
+  if (!(await skpCanWrite())) { app.ui.alert(tr('스케치업 파일'), SKP_NO_WRITE); return; }
   const r = await app.ui.choice(tr('스케치업 버전'), tr('이 파일을 열 스케치업 버전 (모르면 2021 이상)'), [tr('2021 이상'), '2020', '2019', '2018', '2017']);
   if (r == null) return;
   const ver = [2021, 2020, 2019, 2018, 2017][r];

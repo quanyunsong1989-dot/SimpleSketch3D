@@ -12,7 +12,7 @@ import { openRender } from './rtscene.js';
 import { defLights, instLight, defKelvin, TEMPS } from './lights.js';
 
 const V3 = THREE.Vector3;
-const VERSION = '1.6';
+const VERSION = '1.7';
 const AUTHOR = 'SimpleSketch 3D contributors';   // 공개할 때 쓰는 이름 (실명 대신)
 const $ = (s, el = document) => el.querySelector(s);
 const h = (tag, attrs = {}, ...kids) => {
@@ -193,7 +193,7 @@ export class UI {
       purge: { label: tr('안 쓰는 것 지우기'), run: () => { let n = 0; a.commit(tr('정리'), () => { n = a.model.purge(true); }); this.toast(tr`${n}개 정리했어`); } },
       shortcuts: { label: tr('단축키'), run: () => this.showShortcuts() },
       howto: { label: tr('간단 사용법'), run: () => this.showHowto() },
-      about: { label: tr('SimpleSketch 3D 정보'), run: async () => { const skp = await IO.skpAvailable(); this.alert(tr('SimpleSketch 3D'), tr`무료 3D 모델링 프로그램 ${VERSION}\n\n파일: .s3d (SimpleSketch 3D)\n가져오기: DAE·OBJ·STL·glTF·DXF·그림\n내보내기: DAE·OBJ·STL·GLB·DXF·PNG\n렌더링: 사진처럼 (빛 추적 + 노이즈 제거, F9)\n${skp ? tr('.skp 열기·저장: 됨 (Trimble SketchUp SDK 사용)') : tr('.skp 열기·저장: 준비 중 (Trimble 승인을 기다리는 중, 나중에 업데이트)')}\n\n만든 사람: ${AUTHOR}\n오픈소스 (MIT 라이선스). three.js·Electron·three-gpu-pathtracer·Open Image Denoise 사용\nSketchUp은 Trimble Inc.의 상표이며, SimpleSketch 3D는 Trimble과 관계없는 독립 프로그램이야`); } },
+      about: { label: tr('SimpleSketch 3D 정보'), run: async () => { const skp = await IO.skpAvailable(), skpW = await IO.skpCanWrite(); this.alert(tr('SimpleSketch 3D'), tr`무료 3D 모델링 프로그램 ${VERSION}\n\n파일: .s3d (SimpleSketch 3D)\n가져오기: DAE·OBJ·STL·glTF·DXF·그림\n내보내기: DAE·OBJ·STL·GLB·DXF·PNG\n렌더링: 사진처럼 (빛 추적 + 노이즈 제거, F9)\n${skpW ? tr('.skp 열기·저장: 됨 (Trimble SketchUp SDK 사용)') : skp ? tr('.skp 열기·가져오기: 됨 (openskp 사용), .skp 저장: 아직') : tr('.skp 열기·저장: 준비 중 (Trimble 승인을 기다리는 중, 나중에 업데이트)')}\n\n만든 사람: ${AUTHOR}\n오픈소스 (MIT 라이선스). three.js·Electron·three-gpu-pathtracer·Open Image Denoise·openskp 사용\nSketchUp은 Trimble Inc.의 상표이며, SimpleSketch 3D는 Trimble과 관계없는 독립 프로그램이야`); } },
       feedback: { label: tr('의견 보내기 (GitHub)'), run: () => window.open('https://github.com/quanyunsong1989-dot/SimpleSketch3D/issues') },
       ...Object.fromEntries(LANGS.map(([code, name]) => ['lang-' + code, { label: name, check: () => LANG === code, run: () => this.changeLang(code) }])),
       devtools: { label: tr('개발자 도구'), key: 'F12', run: () => window.native && window.native.toggleDevTools() },

@@ -17,6 +17,7 @@ contextBridge.exposeInMainWorld('native', {
   setZoom: (f) => ipcRenderer.send('set-zoom', f),
   relaunch: () => ipcRenderer.send('relaunch'),
   skpAvailable: () => ipcRenderer.invoke('skp-available'),
+  skpCanWrite: () => ipcRenderer.invoke('skp-can-write'),
   skpRead: (p) => ipcRenderer.invoke('skp-read', p),
   skpWrite: (p, scene, ver) => ipcRenderer.invoke('skp-write', p, scene, ver),
   onOpenPath: (cb) => ipcRenderer.on('open-path', (e, p) => cb(p)),

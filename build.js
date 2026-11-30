@@ -13,6 +13,7 @@ const SRC = __dirname;
 const ELECTRON = path.join(SRC, 'node_modules', 'electron', 'dist');
 const OUT = path.join(os.tmpdir(), 'sketch3d-build', 'SimpleSketch3D');
 const PUBLIC = process.argv.includes('--public');
+const OSS_MODULES = ['openskp', 'earcut', 'fflate', 'flatbuffers'];
 // .skp 부분(skp-pack.js)은 Trimble 승인 전이라 공개 소스·공개판에는 없음. 파일이 있을 때만 씀
 const skpPack = !PUBLIC && fs.existsSync(path.join(SRC, 'skp-pack.js')) ? require('./skp-pack.js') : null;
 
@@ -36,7 +37,9 @@ function copyDir(a, b, filter) {
   fs.mkdirSync(stage, { recursive: true });
   const p2 = { name: pkg.name, productName: pkg.productName, version: pkg.version, description: pkg.description, main: 'main.js', public: PUBLIC };
   fs.writeFileSync(path.join(stage, 'package.json'), JSON.stringify(p2, null, 2));
-  for (const f of ['main.js', 'preload.js']) fs.copyFileSync(path.join(SRC, f), path.join(stage, f));
+  for (const f of ['main.js', 'preload.js', 'skp-oss.js']) fs.copyFileSync(path.join(SRC, f), path.join(stage, f));
+  // .skp 열기(공개판) = openskp와 그것이 쓰는 라이브러리 (node_modules째로)
+  for (const m of OSS_MODULES) copyDir(path.join(SRC, 'node_modules', m), path.join(stage, 'node_modules', m));
   copyDir(path.join(SRC, 'app'), path.join(stage, 'app'));
   if (skpPack) skpPack.stage(stage);
   await asar.createPackageWithOptions(stage, path.join(OUT, 'resources', 'app.asar'), { unpack: '*.node' });
@@ -70,6 +73,7 @@ function copyDir(a, b, filter) {
   // 렌더링 창이 쓰는 것 (app/lib/rt)
   const RT = path.join(SRC, 'app', 'lib', 'rt');
   for (const [src, name] of [['three/LICENSE', 'three.js-r187-LICENSE.txt'], ['three-gpu-pathtracer/LICENSE', 'three-gpu-pathtracer-LICENSE.txt'], ['three-mesh-bvh/LICENSE', 'three-mesh-bvh-LICENSE.txt'], ['oidn/LICENSE', 'oidn-webgpu-LICENSE.txt'], ['oidn/WEIGHTS-LICENSE.txt', 'open-image-denoise-weights-LICENSE.txt']]) fs.copyFileSync(path.join(RT, src), path.join(LIC, name));
+  for (const m of OSS_MODULES) { const f = fs.readdirSync(path.join(SRC, 'node_modules', m)).find((x) => /^licen[cs]e/i.test(x)); if (f) fs.copyFileSync(path.join(SRC, 'node_modules', m, f), path.join(LIC, m + '-LICENSE.txt')); }
   if (skpPack) skpPack.resources(OUT, LIC);
   fs.copyFileSync(path.join(P, 'LICENSE'), path.join(OUT, 'LICENSE.txt'));
   fs.copyFileSync(path.join(P, 'THIRD-PARTY-NOTICES.md'), path.join(OUT, 'THIRD-PARTY-NOTICES.md'));

@@ -831,10 +831,10 @@ export const DICT = {
   ".skp 열기·저장: 됨 (Trimble SketchUp SDK 사용)": [".skp open/save: available (Trimble SketchUp SDK)", ".skp を開く・保存: 対応（Trimble SketchUp SDK を使用）", ".skp 打开·保存：支持（使用 Trimble SketchUp SDK）"],
   ".skp 열기·저장: 준비 중 (Trimble 승인을 기다리는 중, 나중에 업데이트)": [".skp open/save: coming soon (waiting for Trimble's approval, later update)", ".skp を開く・保存: 準備中（Trimble の承認待ち、今後のアップデート）", ".skp 打开·保存：准备中（等待 Trimble 批准，之后更新）"],
   "의견 보내기 (GitHub)": ["Send Feedback (GitHub)", "フィードバックを送る（GitHub）", "发送反馈（GitHub）"],
-  "무료 3D 모델링 프로그램 {0}\n\n파일: .s3d (SimpleSketch 3D)\n가져오기: DAE·OBJ·STL·glTF·DXF·그림\n내보내기: DAE·OBJ·STL·GLB·DXF·PNG\n렌더링: 사진처럼 (빛 추적 + 노이즈 제거, F9)\n{1}\n\n만든 사람: {2}\n오픈소스 (MIT 라이선스). three.js·Electron·three-gpu-pathtracer·Open Image Denoise 사용\nSketchUp은 Trimble Inc.의 상표이며, SimpleSketch 3D는 Trimble과 관계없는 독립 프로그램이야": [
-    "Free 3D modeling program {0}\n\nFiles: .s3d (SimpleSketch 3D)\nImport: DAE, OBJ, STL, glTF, DXF, images\nExport: DAE, OBJ, STL, GLB, DXF, PNG\nRendering: photo-like (path tracing + denoising, F9)\n{1}\n\nMade by: {2}\nOpen source (MIT License). Uses three.js, Electron, three-gpu-pathtracer and Open Image Denoise\nSketchUp is a trademark of Trimble Inc. SimpleSketch 3D is an independent program, not affiliated with Trimble",
-    "無料の 3D モデリングソフト {0}\n\nファイル: .s3d（SimpleSketch 3D）\nインポート: DAE・OBJ・STL・glTF・DXF・画像\nエクスポート: DAE・OBJ・STL・GLB・DXF・PNG\nレンダリング: 写真のように（パストレーシング + ノイズ除去、F9）\n{1}\n\n作者: {2}\nオープンソース（MIT ライセンス）。three.js・Electron・three-gpu-pathtracer・Open Image Denoise を使用\nSketchUp は Trimble Inc. の商標です。SimpleSketch 3D は Trimble とは関係のない独立したソフトです",
-    "免费 3D 建模软件 {0}\n\n文件：.s3d（SimpleSketch 3D）\n导入：DAE·OBJ·STL·glTF·DXF·图片\n导出：DAE·OBJ·STL·GLB·DXF·PNG\n渲染：照片效果（路径追踪 + 降噪，F9）\n{1}\n\n作者：{2}\n开源（MIT 许可证）。使用 three.js、Electron、three-gpu-pathtracer、Open Image Denoise\nSketchUp 是 Trimble Inc. 的商标。SimpleSketch 3D 是与 Trimble 无关的独立软件"],
+  "무료 3D 모델링 프로그램 {0}\n\n파일: .s3d (SimpleSketch 3D)\n가져오기: DAE·OBJ·STL·glTF·DXF·그림\n내보내기: DAE·OBJ·STL·GLB·DXF·PNG\n렌더링: 사진처럼 (빛 추적 + 노이즈 제거, F9)\n{1}\n\n만든 사람: {2}\n오픈소스 (MIT 라이선스). three.js·Electron·three-gpu-pathtracer·Open Image Denoise·openskp 사용\nSketchUp은 Trimble Inc.의 상표이며, SimpleSketch 3D는 Trimble과 관계없는 독립 프로그램이야": [
+    "Free 3D modeling program {0}\n\nFiles: .s3d (SimpleSketch 3D)\nImport: DAE, OBJ, STL, glTF, DXF, images\nExport: DAE, OBJ, STL, GLB, DXF, PNG\nRendering: photo-like (path tracing + denoising, F9)\n{1}\n\nMade by: {2}\nOpen source (MIT License). Uses three.js, Electron, three-gpu-pathtracer, Open Image Denoise and openskp\nSketchUp is a trademark of Trimble Inc. SimpleSketch 3D is an independent program, not affiliated with Trimble",
+    "無料の 3D モデリングソフト {0}\n\nファイル: .s3d（SimpleSketch 3D）\nインポート: DAE・OBJ・STL・glTF・DXF・画像\nエクスポート: DAE・OBJ・STL・GLB・DXF・PNG\nレンダリング: 写真のように（パストレーシング + ノイズ除去、F9）\n{1}\n\n作者: {2}\nオープンソース（MIT ライセンス）。three.js・Electron・three-gpu-pathtracer・Open Image Denoise・openskp を使用\nSketchUp は Trimble Inc. の商標です。SimpleSketch 3D は Trimble とは関係のない独立したソフトです",
+    "免费 3D 建模软件 {0}\n\n文件：.s3d（SimpleSketch 3D）\n导入：DAE·OBJ·STL·glTF·DXF·图片\n导出：DAE·OBJ·STL·GLB·DXF·PNG\n渲染：照片效果（路径追踪 + 降噪，F9）\n{1}\n\n作者：{2}\n开源（MIT 许可证）。使用 three.js、Electron、three-gpu-pathtracer、Open Image Denoise、openskp\nSketchUp 是 Trimble Inc. 的商标。SimpleSketch 3D 是与 Trimble 无关的独立软件"],
   // 렌더링 (1.6)
   "렌더링 창을 여는 중…": ["Opening the render window…", "レンダリングウィンドウを開いています…", "正在打开渲染窗口…"],
   "렌더링": ["Render", "レンダリング", "渲染"],
@@ -912,4 +912,9 @@ export const DICT = {
   "빛 내기": ["Glow", "発光", "发光"],
   "렌더링할 때 뒤에서 오는 빛이 비치는 정도 (조명 갓·얇은 커튼·한지)": ["How much light from behind shows through when rendering (lampshades, sheer curtains, paper)", "レンダリングで後ろからの光が透ける度合い（ランプシェード・薄いカーテン・和紙）", "渲染时背后光线透过的程度（灯罩、薄纱窗帘、纸）"],
   "빛 비침": ["Translucency", "光の透過", "透光"],
+  // .skp 열기 (openskp, 1.7)
+  "스케치업 파일(.skp)로 저장하기는 아직 안 돼 (열기·가져오기는 돼). 스케치업으로 넘길 때는 파일 → 내보내기 → Collada DAE를 써 줘": ["Saving as a SketchUp file (.skp) isn't available yet (opening and importing work). To move a model to SketchUp, use File → Export → Collada DAE.", "SketchUp ファイル（.skp）での保存はまだできません（開く・インポートはできます）。SketchUp に渡すときは ファイル → エクスポート → Collada DAE を使ってください。", "暂不支持保存为 SketchUp 文件（.skp）（可以打开和导入）。要转到 SketchUp，请使用 文件 → 导出 → Collada DAE。"],
+  ".skp 열기·가져오기: 됨 (openskp 사용), .skp 저장: 아직": [".skp open/import: yes (via openskp), .skp save: not yet", ".skp を開く・インポート: 可（openskp 使用）、.skp 保存: まだ", ".skp 打开/导入：支持（使用 openskp），.skp 保存：暂不支持"],
+  "스케치업 파일을 읽다가 멈췄어: {0}": ["Stopped while reading the SketchUp file: {0}", "SketchUp ファイルの読み込み中に止まりました: {0}", "读取 SketchUp 文件时中断：{0}"],
+  "스케치업 파일을 열었어. 저장은 .s3d로 (스케치업으로 넘길 때는 파일 → 내보내기 → DAE){0}": ["SketchUp file opened. Save keeps it as .s3d (to send it back to SketchUp, use File → Export → DAE){0}", "SketchUp ファイルを開きました。保存は .s3d で（SketchUp に渡すときは ファイル → エクスポート → DAE）{0}", "已打开 SketchUp 文件。保存为 .s3d（要转回 SketchUp，请用 文件 → 导出 → DAE）{0}"],
 };

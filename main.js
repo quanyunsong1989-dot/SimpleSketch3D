@@ -98,12 +98,28 @@ function openRenderWindow() {
   });
 }
 
-// .skp: skp-host.js가 있으면 그걸로 열고 저장 (Trimble 승인 뒤 추가 예정). 없으면 '지원 안 함'으로 답함
-try { require('./skp-host.js')(ipcMain); } catch (e) {
-  ipcMain.handle('skp-available', () => false);
-  ipcMain.handle('skp-read', () => ({ ok: false, error: 'NO_SDK' }));
-  ipcMain.handle('skp-write', () => ({ ok: false, error: 'NO_SDK' }));
+// .skp: skp-host.js(Trimble SDK, 내 PC용)가 있으면 그걸로 열고 저장.
+// 없으면(공개판) openskp(오픈소스 해독기, skp-oss.js)로 열기만 함. --skp-engine=oss 로 내 PC에서도 openskp를 써 볼 수 있음
+let skpWrite = false;
+try {
+  if (argVal('skp-engine') === 'oss') throw new Error('oss');
+  require('./skp-host.js')(ipcMain);
+  skpWrite = true;
+} catch (e) {
+  const { utilityProcess } = require('electron');
+  ipcMain.handle('skp-available', () => true);
+  ipcMain.handle('skp-read', (ev, p) => new Promise((resolve) => {
+    // 따로 띄운 프로세스에서 읽음 (큰 파일이 메모리를 많이 먹어도 창은 안 꺼지게)
+    const child = utilityProcess.fork(path.join(__dirname, 'skp-oss.js'), [], { serviceName: 'SimpleSketch 3D skp', execArgv: ['--max-old-space-size=16384'] });
+    let done = false;
+    const finish = (r) => { if (done) return; done = true; resolve(r); try { child.kill(); } catch (x) { /* */ } };
+    child.on('message', finish);
+    child.on('exit', (code) => finish({ ok: false, error: 'CRASH:' + code }));
+    child.postMessage({ cmd: 'read', path: p });
+  }));
+  ipcMain.handle('skp-write', () => ({ ok: false, error: 'NO_WRITE' }));
 }
+ipcMain.handle('skp-can-write', () => skpWrite);
 
 const senderWin = (e) => BrowserWindow.fromWebContents(e.sender) || win;
 ipcMain.handle('open-dialog', async (e, o) => { const r = await dialog.showOpenDialog(senderWin(e), { properties: ['openFile'], ...o }); return r.canceled ? null : r.filePaths[0]; });

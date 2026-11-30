@@ -892,7 +892,9 @@ export class App {
     this.updateTitle();
     if (r.camera) { this.view.anim = null; this.view.setState(r.camera); }
     this.ui.addRecent(p);
-    this.toast(tr`스케치업 파일을 열었어. 저장은 .s3d로, 스케치업용은 파일 → 내보내기 → SKP${r.note ? '. ' + r.note : ''}`);
+    const more = r.note ? '. ' + r.note : '';
+    if (await IO.skpCanWrite()) this.toast(tr`스케치업 파일을 열었어. 저장은 .s3d로, 스케치업용은 파일 → 내보내기 → SKP${more}`);
+    else this.toast(tr`스케치업 파일을 열었어. 저장은 .s3d로 (스케치업으로 넘길 때는 파일 → 내보내기 → DAE)${more}`);
   }
   loadModel(m, path, j) {
     if (this.liveSnap) this.liveCancel();

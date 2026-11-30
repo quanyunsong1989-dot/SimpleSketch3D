@@ -1,7 +1,7 @@
 {
   "name": "simplesketch3d",
   "productName": "SimpleSketch 3D",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Free 3D modeling app (push/pull) with SketchUp file support",
   "main": "main.js",
   "private": true,
@@ -12,6 +12,7 @@
     "i18n:check": "node tools/i18n-check.js"
   },
   "dependencies": {
+    "openskp": "1.7.0",
     "three": "^0.170.0"
   },
   "devDependencies": {

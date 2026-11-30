@@ -10,7 +10,7 @@
 
 *Rendered in the app with one click (F9) — the same room at night (lamps, downlights, wall sconce, cove LED) and by day. The model comes with the download as `samples/lighting-living-room.s3d` (in this repository: `public/samples`).*
 
-> ⚠️ **SketchUp `.skp` files are not supported yet.** This version cannot open or save `.skp` files. Support is planned for a later update once Trimble (the maker of SketchUp) approves the use of its SDK. Until then, export **DAE** from SketchUp and use **File → Import**.
+> 📂 **SketchUp `.skp` files open directly** (File → Open or File → Import), from SketchUp 2014 up to the current 2021+ format. They are read with [openskp](https://github.com/iamahsanmehmood/openskp), an independent open-source parser; no SketchUp code is included. **Saving as `.skp` is not available yet.** To send a model back to SketchUp, export **DAE**.
 >
 > 💬 **Feedback wanted!** This is an early version. Please report bugs and ideas in [Issues](../../issues) — any language is welcome (English, 한국어, 日本語, 中文).
 
@@ -32,11 +32,12 @@ SimpleSketch 3D is a desktop 3D modeler in the spirit of classic push/pull model
 - Tags, outliner, scenes, styles (wireframe, hidden line, shaded, textured, X-ray), sun shadows by city/date/time, section planes, dimensions, text, tape measure, protractor, walk-through
 - **One-click photo-like rendering** (F9): GPU path tracing with denoising, sun by time of day, orbit the view and it re-renders in seconds, save PNG/JPG up to 4K
 - **Real lighting**: lamps, downlights, panel lights, wall sconces and cove LED bars light the scene, with per-light on/off, lumens and color temperature (2700K–6500K), plus Day / Evening / Night presets
-- Import: DAE, OBJ, STL, glTF/GLB, DXF, images · Export: DAE, OBJ, STL, GLB, DXF, PNG/JPG
+- **Open SketchUp `.skp` files** (2014 to 2021+ formats) with materials, textures, tags, groups and components
+- Import: SKP, DAE, OBJ, STL, glTF/GLB, DXF, images · Export: DAE, OBJ, STL, GLB, DXF, PNG/JPG
 - Interface in **English, 한국어, 日本語, 中文** (Help → Language)
 
-### SketchUp (.skp) support — coming later
-`.skp` open/save is **not included in this version**. It will be added in a later update after Trimble approves the use of the SketchUp SDK (the request is under review). This release contains no SketchUp SDK code or files. Exchange models with SketchUp through DAE for now.
+### SketchUp (.skp) support
+Opening and importing `.skp` files works (File → Open, File → Import). Files are parsed by [openskp](https://github.com/iamahsanmehmood/openskp) (MIT), a clean-room open-source reader; SimpleSketch 3D does not include or use the Trimble SketchUp SDK. Text, dimensions and scenes in a `.skp` are not imported. Saving as `.skp` is not available; export DAE to move a model back to SketchUp.
 
 ### Download and run
 1. Download `SimpleSketch3D-<version>-win-x64.zip` from the [Releases](../../releases) page.
@@ -80,7 +81,7 @@ SimpleSketch 3D는 밀기/끌기 방식으로 쉽게 쓰는 무료 3D 모델링 
 - 가져오기: DAE·OBJ·STL·glTF·DXF·그림 / 내보내기: DAE·OBJ·STL·GLB·DXF·PNG
 - 화면 언어: 한국어·English·日本語·中文 (도움말 → 언어)
 
-**⚠️ 스케치업 파일(.skp)은 아직 지원하지 않아.** 이번 판에서는 .skp를 열거나 저장할 수 없어. 스케치업을 만든 Trimble의 SDK 사용 승인을 기다리는 중이고, 승인이 나면 나중에 업데이트로 넣을 거야. 이번 판에는 스케치업 SDK 코드나 파일이 전혀 들어 있지 않아. 그때까지는 스케치업에서 DAE로 내보낸 뒤 **파일 → 가져오기**로 열어 줘.
+**📂 스케치업 파일(.skp)을 바로 열 수 있어** (파일 → 열기 / 가져오기, 스케치업 2014~최신 형식). 오픈소스 해독기 [openskp](https://github.com/iamahsanmehmood/openskp)로 읽고, 스케치업 프로그램 코드는 들어 있지 않아. **.skp로 저장은 아직 안 돼** — 스케치업으로 넘길 때는 DAE로 내보내 줘.
 
 **예제**: `samples/lighting-living-room.s3d`를 열고 **렌더링**(F9) → 렌더링 창에서 낮/저녁/밤. 조명을 고르면 엔티티 정보에서 밝기(루멘)·색온도를 바꿀 수 있어.
 
@@ -102,7 +103,7 @@ SimpleSketch 3D は、プッシュ/プル方式でかんたんに使える無料
 - インポート: DAE・OBJ・STL・glTF・DXF・画像 / エクスポート: DAE・OBJ・STL・GLB・DXF・PNG
 - 表示言語: 日本語・English・한국어・中文（ヘルプ → 言語）
 
-**⚠️ SketchUp ファイル（.skp）にはまだ対応していません。** このバージョンでは .skp を開くことも保存することもできません。SketchUp の開発元 Trimble による SDK 利用の承認を待っており、承認後のアップデートで対応する予定です。このバージョンには SketchUp SDK のコードやファイルは一切含まれていません。それまでは SketchUp で DAE にエクスポートし、**ファイル → インポート** で開いてください。
+**📂 SketchUp ファイル（.skp）を直接開けます**（ファイル → 開く / インポート、SketchUp 2014〜最新形式）。オープンソースの解析ライブラリ [openskp](https://github.com/iamahsanmehmood/openskp) で読み込み、SketchUp のコードは含まれていません。**.skp での保存はまだできません** — SketchUp に渡すときは DAE でエクスポートしてください。
 
 **サンプル**: `samples/lighting-living-room.s3d` を開いて **レンダリング**（F9）→ レンダリングウィンドウで昼/夕方/夜。照明を選ぶとエンティティ情報で明るさ（ルーメン）・色温度を変更できます。
 
@@ -124,7 +125,7 @@ SimpleSketch 3D 是一款用“推/拉”方式轻松建模的免费 3D 软件�
 - 导入：DAE·OBJ·STL·glTF·DXF·图片 / 导出：DAE·OBJ·STL·GLB·DXF·PNG
 - 界面语言：中文·English·한국어·日本語（帮助 → 语言）
 
-**⚠️ 暂不支持 SketchUp 文件（.skp）。** 本版本无法打开或保存 .skp 文件。我们正在等待 SketchUp 开发商 Trimble 批准使用其 SDK，获批后将通过更新加入。本版本不包含任何 SketchUp SDK 代码或文件。在此之前，请在 SketchUp 中导出 DAE，再用 **文件 → 导入** 打开。
+**📂 可以直接打开 SketchUp 文件（.skp）**（文件 → 打开 / 导入，SketchUp 2014~最新格式）。使用开源解析库 [openskp](https://github.com/iamahsanmehmood/openskp) 读取，不包含任何 SketchUp 代码。**暂不支持保存为 .skp** — 要转回 SketchUp 请导出 DAE。
 
 **示例**：打开 `samples/lighting-living-room.s3d`，点击 **渲染**（F9），在渲染窗口中切换白天/傍晚/夜晚。选中灯具后可在图元信息中修改亮度（流明）和色温。
 

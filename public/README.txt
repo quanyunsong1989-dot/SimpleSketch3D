@@ -11,10 +11,10 @@ SimpleSketch 3D - free 3D modeling for Windows
 [中文]     运行 SimpleSketch3D.exe。如果出现“Windows 已保护你的电脑”，
            点击“更多信息” -> “仍要运行”。切换语言：帮助 -> 语言。
 
-.skp (SketchUp) files: not supported yet - coming in a later update after Trimble's approval. Use DAE for now.
-.skp(스케치업) 파일: 아직 안 됨 - Trimble 승인 뒤 업데이트 예정. 지금은 DAE로 주고받아 줘.
-.skp（SketchUp）ファイル: まだ非対応 - Trimble の承認後のアップデートで対応予定。今は DAE をご利用ください。
-.skp（SketchUp）文件：暂不支持 - 获得 Trimble 批准后通过更新加入。目前请使用 DAE。
+.skp (SketchUp) files: open/import works (via openskp). Saving as .skp is not available yet - export DAE for SketchUp.
+.skp(스케치업) 파일: 열기·가져오기 됨 (openskp). .skp 저장은 아직 - 스케치업으로는 DAE로.
+.skp（SketchUp）ファイル: 開く・インポート可（openskp）。.skp 保存はまだ - SketchUp へは DAE で。
+.skp（SketchUp）文件：可打开/导入（openskp）。暂不支持保存为 .skp - 转回 SketchUp 请用 DAE。
 Sample / 예제 / サンプル / 示例: samples\lighting-living-room.s3d  -> Render (F9) -> Day / Evening / Night
 Feedback: https://github.com/quanyunsong1989-dot/SimpleSketch3D/issues
 
