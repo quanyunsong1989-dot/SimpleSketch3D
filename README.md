@@ -4,6 +4,8 @@
 
 [English](#english) · [한국어](#한국어) · [日本語](#日本語) · [中文](#中文)
 
+![One-click rendering with real lights: model, render (F9), evening, night, orbit](docs/render-demo.gif)
+
 ![SimpleSketch 3D](docs/screenshot.png)
 
 <p><img src="docs/render-night.jpg" width="49%" alt="Rendering at night with lamps"> <img src="docs/render-day.jpg" width="49%" alt="Rendering in daylight"></p>
